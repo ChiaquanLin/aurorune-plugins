@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "plugins": [
+    {
+      "id": "agent-switch",
+      "version": "0.1.0",
+      "name": "Agent Switch",
+      "description": "在远程服务器上切换与管理 AI 编程助手的接入配置。",
+      "category": "开发工具",
+      "sha256": "dd9359430023a05f06f6f97cc4ddacceb6a03329fea76bc8117e16882a6d54be",
+      "size": 565,
+      "archive_url": "https://github.com/ChiaquanLin/aurorune-plugins/releases/download/plugin-agent-switch-0.1.0/plugin-agent-switch-0.1.0.tar.gz"
+    }
+  ]
+}
