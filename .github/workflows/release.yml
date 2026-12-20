@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags: ["plugin-*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build archives and index
+        run: python tools/build_market.py --out dist --base-url https://github.com/ChiaquanLin/aurorune-plugins/releases/download
+      - name: Publish release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          gh release create "$tag" dist/*.tar.gz --title "$tag" --notes "plugin archive"
+      - name: Commit market.json to main
+        run: |
+          cp dist/market.json market.json
+          if ! git diff --quiet market.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add market.json
+            git commit -m "chore(market): update index for ${GITHUB_REF_NAME}"
+            git push origin HEAD:main
+          fi

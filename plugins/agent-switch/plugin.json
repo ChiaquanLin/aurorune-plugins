@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "agent-switch",
+  "name": "Agent Switch",
+  "version": "0.1.0",
+  "kind": "integration",
+  "driver": "agent-switch",
+  "category": "开发工具",
+  "description": "在远程服务器上切换与管理 AI 编程助手的接入配置。",
+  "icon": "layers",
+  "operations": []
+}
